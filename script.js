@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Инициализация анимаций при загрузке страницы
     animateElements();
     
-    // Добавляем анимацию пульсации для логотипа
+    // анимация пульсации для логотипа
     const logoIcon = document.querySelector('.logo-icon');
     setInterval(() => {
         logoIcon.classList.toggle('pulse');
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(animateElements, 100);
     }
     
-    // Функция для анимации элементов с классом fade-in
+    // анимации элементов с классом fade-in
     function animateElements() {
         const fadeElements = document.querySelectorAll('.fade-in');
         fadeElements.forEach((element, index) => {
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Добавляем обработчики для карточек с дополнительными эффектами
+    // обработчики для карточек с дополнительными эффектами
     const cards = document.querySelectorAll('.card, .type-card, .factory-item');
     cards.forEach(card => {
         card.addEventListener('mouseenter', function() {
@@ -62,26 +62,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Плавная прокрутка к верху страницы при переключении вкладок
-    function scrollToTop() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    }
-    
-    // Добавляем плавную прокрутку при переключении вкладок
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            setTimeout(scrollToTop, 300);
-        });
-    });
-    
-    // Добавляем эффект параллакса для шапки при скролле
-    window.addEventListener('scroll', function() {
-        const header = document.querySelector('header');
-        const scrolled = window.pageYOffset;
-        const rate = scrolled * -0.5;
-        header.style.transform = `translateY(${rate}px)`;
-    });
 });
